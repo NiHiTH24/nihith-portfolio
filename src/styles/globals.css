@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  cursor: none;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(circle at top left, #2563eb55, transparent 25%),
+    radial-gradient(circle at bottom right, #9333ea55, transparent 25%),
+    #030712;
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+  overflow-x: hidden;
+}
+
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.05);
+
+  border-radius: 25px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  box-shadow: 0 8px 20px 0 rgba(31, 38, 135, 0.2);
+
+  backdrop-filter: blur(5px) saturate(180%);
+
+  -webkit-backdrop-filter: blur(5px) saturate(180%);
+}
