@@ -1,177 +1,268 @@
+import {
+  motion,
+  AnimatePresence,
+} from 'framer-motion'
+
 import { useEffect, useState } from 'react'
 
-import { motion } from 'framer-motion'
-
 import occ from '../../assets/images/occ.jpg'
+
 import oci from '../../assets/images/oci.jpg'
+
 import lingua from '../../assets/images/lingua.jpg'
 
-function CertificatesSection() {
-  const certificates = [
-    occ,
-    oci,
-    lingua,
-  ]
+import RevealSection from '../Common/RevealSection'
 
-  const [active, setActive] = useState(0)
+const certificates = [
+  {
+    image: occ,
+    title: 'Oracle Cloud Certificate',
+  },
+
+  {
+    image: oci,
+    title: 'Oracle Infrastructure',
+  },
+
+  {
+    image: lingua,
+    title: 'Lingua Skills',
+  },
+]
+
+function CertificatesSection() {
+  const [activeIndex, setActiveIndex] =
+    useState(0)
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActive((prev) =>
-        prev === certificates.length - 1
+      setActiveIndex((prev) =>
+        prev ===
+        certificates.length - 1
           ? 0
           : prev + 1
       )
-    }, 3000)
+    }, 3500)
 
-    return () => clearInterval(interval)
+    return () =>
+      clearInterval(interval)
   }, [])
 
   return (
-    <section
-      id="certificates"
-      className="
-        min-h-screen
-
-        flex
-        flex-col
-        items-center
-        justify-center
-
-        px-10
-        py-24
-
-        relative
-        z-10
-
-        overflow-hidden
-      "
-    >
-      <motion.h1
-        initial={{ opacity: 0, y: 80 }}
-
-        whileInView={{
-          opacity: 1,
-          y: 0,
-        }}
-
-        transition={{ duration: 1 }}
-
+    <RevealSection>
+      <section
+        id="certificates"
         className="
-          text-6xl
-          font-bold
-          mb-24
-
-          bg-gradient-to-r
-          from-cyan-400
-          to-purple-500
-
-          bg-clip-text
-          text-transparent
-        "
-      >
-        Certificates
-      </motion.h1>
-
-      <div
-        className="
-          relative
-
-          w-full
-          h-[550px]
+          min-h-screen
 
           flex
           items-center
           justify-center
+
+          px-6 md:px-10
+          py-24
+
+          relative
+          z-10
         "
       >
-        {certificates.map((certificate, index) => {
-          const position =
-            (index - active + certificates.length) %
-            certificates.length
+        <div
+          className="
+            w-full
+            max-w-7xl
 
-          let x = 0
-          let scale = 1
-          let opacity = 1
-          let rotate = 0
-          let zIndex = 30
+            flex
+            flex-col
+            items-center
+          "
+        >
+          {/* TITLE */}
 
-          if (position === 0) {
-            x = 0
-            scale = 1
-            opacity = 1
-            rotate = 0
-            zIndex = 30
-          }
+          <motion.h1
+            initial={{
+              opacity: 0,
+              y: -50,
+            }}
 
-          else if (position === 1) {
-            x = 420
-            scale = 0.78
-            opacity = 0.45
-            rotate = 10
-            zIndex = 20
-          }
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
 
-          else {
-            x = -420
-            scale = 0.78
-            opacity = 0.45
-            rotate = -10
-            zIndex = 20
-          }
+            transition={{
+              duration: 1,
+            }}
 
-          return (
-            <motion.img
-              key={index}
+            className="
+              text-4xl md:text-6xl
 
-              src={certificate}
+              font-bold
 
-              alt="certificate"
+              mb-20
 
-              animate={{
-                x,
-                scale,
-                opacity,
-                rotate,
-              }}
+              text-center
 
-              transition={{
-                duration: 1,
-                ease: 'easeInOut',
-              }}
+              bg-gradient-to-r
+              from-cyan-400
+              to-purple-500
 
-              whileHover={{
-                scale:
-                  position === 0
-                    ? 1.03
-                    : 0.82,
-              }}
+              bg-clip-text
+              text-transparent
+            "
+          >
+            📜 Certificates
+          </motion.h1>
 
-              className="
-                absolute
+          {/* CAROUSEL */}
 
-                w-[720px]
-                h-[440px]
+          <div
+            className="
+              relative
 
-                object-cover
+              w-full
+              max-w-5xl
 
-                rounded-[32px]
+              h-[300px] md:h-[550px]
 
-                glass-morphism
+              flex
+              items-center
+              justify-center
+            "
+          >
+            <AnimatePresence mode="wait">
+              {certificates.map(
+                (
+                  certificate,
+                  index
+                ) => {
+                  const position =
+                    (index -
+                      activeIndex +
+                      certificates.length) %
+                    certificates.length
 
-                p-2
+                  let styles = ''
 
-                shadow-2xl
-              "
+                  if (position === 0) {
+                    styles = `
+                      scale-100
+                      z-30
+                      opacity-100
+                      translate-x-0
+                    `
+                  }
 
-              style={{
-                zIndex,
-              }}
-            />
-          )
-        })}
-      </div>
-    </section>
+                  else if (
+                    position === 1
+                  ) {
+                    styles = `
+                      scale-75
+                      z-20
+                      opacity-50
+
+                      translate-x-[180px]
+                      md:translate-x-[350px]
+
+                      rotate-12
+                    `
+                  }
+
+                  else {
+                    styles = `
+                      scale-75
+                      z-10
+                      opacity-50
+
+                      -translate-x-[180px]
+                      md:-translate-x-[350px]
+
+                      -rotate-12
+                    `
+                  }
+
+                  return (
+                    <motion.div
+                      key={index}
+
+                      initial={{
+                        opacity: 0,
+                        scale: 0.5,
+                      }}
+
+                      animate={{
+                        opacity: 1,
+                        scale: 1,
+                      }}
+
+                      transition={{
+                        duration: 0.8,
+                      }}
+
+                      className={`
+                        absolute
+
+                        transition-all
+                        duration-700
+
+                        ${styles}
+                      `}
+                    >
+                      <div
+                        className="
+                          glass-morphism
+
+                          p-3 md:p-5
+
+                          rounded-[30px]
+                        "
+                      >
+                        <img
+                          src={
+                            certificate.image
+                          }
+
+                          alt={
+                            certificate.title
+                          }
+
+                          className="
+                            w-[240px]
+                            md:w-[600px]
+
+                            h-[180px]
+                            md:h-[400px]
+
+                            object-cover
+
+                            rounded-[24px]
+                          "
+                        />
+
+                        <h2
+                          className="
+                            mt-5
+
+                            text-lg md:text-2xl
+
+                            font-bold
+
+                            text-center
+                          "
+                        >
+                          {
+                            certificate.title
+                          }
+                        </h2>
+                      </div>
+                    </motion.div>
+                  )
+                }
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </section>
+    </RevealSection>
   )
 }
 

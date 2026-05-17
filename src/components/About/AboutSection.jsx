@@ -1,320 +1,376 @@
 import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+
+import RevealSection from '../Common/RevealSection'
 
 function AboutSection() {
-  const currentYear = new Date().getFullYear()
+  const birthYear = 2006
 
-  const age = currentYear - 2006
+  const currentYear =
+    new Date().getFullYear()
+
+  const age =
+    currentYear - birthYear
 
   const skills = [
     {
-      name: '🐍 Python',
+      name: 'Python',
       value: 80,
     },
+
     {
-      name: '⚡ JavaScript',
+      name: 'JavaScript',
       value: 66,
     },
+
     {
-      name: '☕ Java',
+      name: 'Java',
       value: 96,
     },
+
     {
-      name: '🌐 HTML',
+      name: 'HTML',
       value: 76,
     },
   ]
 
-  const [animatedValues, setAnimatedValues] =
-    useState(
-      skills.map(() => 0)
-    )
-
-  useEffect(() => {
-    const intervals = skills.map((skill, index) => {
-      return setInterval(() => {
-        setAnimatedValues((prev) => {
-          const updated = [...prev]
-
-          if (updated[index] < skill.value) {
-            updated[index] += 1
-          }
-
-          return updated
-        })
-      }, 20)
-    })
-
-    return () =>
-      intervals.forEach((interval) =>
-        clearInterval(interval)
-      )
-  }, [])
-
   return (
-    <section
-      id="about"
-      className="
-        min-h-screen
-        px-10
-        py-24
-        relative
-        z-10
-      "
-    >
-      <motion.h1
-        initial={{ opacity: 0, y: 80 }}
-
-        whileInView={{
-          opacity: 1,
-          y: 0,
-        }}
-
-        transition={{ duration: 1 }}
-
+    <RevealSection>
+      <section
+        id="about"
         className="
-          text-6xl
-          font-bold
-          text-center
-          mb-20
+          min-h-screen
 
-          bg-gradient-to-r
-          from-cyan-400
-          to-purple-500
+          flex
+          items-center
+          justify-center
 
-          bg-clip-text
-          text-transparent
+          px-6 md:px-10
+          py-20
+
+          relative
+          z-10
         "
       >
-        👨‍💻 About Me
-      </motion.h1>
-
-      <div
-        className="
-          grid
-          lg:grid-cols-2
-          gap-12
-        "
-      >
-        {/* LEFT */}
-
-        <motion.div
-          initial={{ opacity: 0, x: -100 }}
-
-          whileInView={{
-            opacity: 1,
-            x: 0,
-          }}
-
-          transition={{ duration: 1 }}
-
+        <div
           className="
             glass-morphism
-            p-10
+
+            p-8 md:p-14
+
+            rounded-[40px]
+
+            w-full
+            max-w-7xl
           "
         >
-          <h2
+          {/* TITLE */}
+
+          <motion.h1
+            initial={{
+              opacity: 0,
+              y: -40,
+            }}
+
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+
+            transition={{
+              duration: 1,
+            }}
+
             className="
-              text-4xl
+              text-4xl md:text-6xl
+
               font-bold
-              mb-6
+
+              mb-14
+
+              text-center
+
+              bg-gradient-to-r
+              from-cyan-400
+              to-purple-500
+
+              bg-clip-text
+              text-transparent
             "
           >
-            🚀 I&apos;m Chavalam Nihith a software engineer
-          </h2>
-
-          <p
-            className="
-              text-gray-300
-              leading-relaxed
-              text-lg
-              mb-10
-            "
-          >
-            To obtain a challenging role in an
-            esteemed organization that offers
-            opportunities to enhance my skills in
-            computer science and software engineering.
-
-            I aim to develop proficiency in the
-            technical skills required for a software
-            engineer through hands-on experience and
-            continuous learning.
-          </p>
+            👨‍💻 About Me
+          </motion.h1>
 
           <div
             className="
               grid
               md:grid-cols-2
-              gap-6
+
+              gap-16
             "
           >
-            <div className="space-y-4">
-              <p>
-                🎂{' '}
-                <span className="text-cyan-400">
-                  Birthday :
-                </span>{' '}
-                19 Jan 2006
+            {/* LEFT */}
+
+            <div className="space-y-6">
+              <h2
+                className="
+                  text-2xl md:text-4xl
+
+                  font-bold
+                "
+              >
+                I&apos;m Chavalam Nihith
+              </h2>
+
+              <p
+                className="
+                  text-gray-400
+
+                  leading-relaxed
+
+                  text-base md:text-lg
+                "
+              >
+                To obtain a challenging
+                role in an esteemed
+                organization that offers
+                opportunities to enhance
+                my skills in computer
+                science and software
+                engineering.
               </p>
 
-              <p>
-                🧠{' '}
-                <span className="text-cyan-400">
-                  Age :
-                </span>{' '}
-                {age}
-              </p>
+              <div
+                className="
+                  grid
+                  sm:grid-cols-2
 
-              <p>
-                🌍{' '}
-                <span className="text-cyan-400">
-                  Website :
-                </span>{' '}
-                nihith24.netlify.app
-              </p>
-
-              <p>
-                📧{' '}
-                <span className="text-cyan-400">
-                  Email :
-                </span>{' '}
-                nihith6989@gmail.com
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <p>
-                🎓{' '}
-                <span className="text-cyan-400">
-                  Degree :
-                </span>{' '}
-                BTech-CSE
-              </p>
-
-              <p>
-                📱{' '}
-                <span className="text-cyan-400">
-                  Phone :
-                </span>{' '}
-                +91 8328566989
-              </p>
-
-              <p>
-                📍{' '}
-                <span className="text-cyan-400">
-                  City :
-                </span>{' '}
-                Vijayawada
-              </p>
-
-              <p>
-                💼{' '}
-                <span className="text-cyan-400">
-                  Freelance :
-                </span>{' '}
-                Available
-              </p>
-            </div>
-          </div>
-
-          <button
-            className="
-              glass-morphism
-
-              mt-10
-
-              px-8
-              py-4
-
-              rounded-full
-            "
-          >
-            💻 Hire Me
-          </button>
-        </motion.div>
-
-        {/* RIGHT */}
-
-        <motion.div
-          initial={{ opacity: 0, x: 100 }}
-
-          whileInView={{
-            opacity: 1,
-            x: 0,
-          }}
-
-          transition={{ duration: 1 }}
-
-          className="
-            glass-morphism
-            p-10
-          "
-        >
-          <h2
-            className="
-              text-4xl
-              font-bold
-              mb-10
-            "
-          >
-            ⚡ Skills
-          </h2>
-
-          <div className="space-y-8">
-            {skills.map((skill, index) => (
-              <div key={index}>
-                <div
-                  className="
-                    flex
-                    justify-between
-                    mb-3
-                  "
-                >
-                  <span>{skill.name}</span>
-
-                  <span>
-                    {animatedValues[index]}%
+                  gap-4
+                "
+              >
+                <div>
+                  🎂 Birthday:
+                  <span className="text-cyan-400">
+                    {' '}
+                    19 Jan 2006
                   </span>
                 </div>
 
-                <div
-                  className="
-                    w-full
-                    h-3
-                    bg-white/10
-                    rounded-full
-                    overflow-hidden
-                  "
-                >
-                  <motion.div
-                    initial={{ width: 0 }}
+                <div>
+                  🎯 Age:
+                  <span className="text-cyan-400">
+                    {' '}
+                    {age}
+                  </span>
+                </div>
 
-                    whileInView={{
-                      width: `${skill.value}%`,
-                    }}
+                <div>
+                  🌐 Website:
+                  <span className="text-cyan-400">
+                    {' '}
+                    nihith24.netlify.app
+                  </span>
+                </div>
 
-                    transition={{
-                      duration: 1.5,
-                    }}
+                <div>
+                  📧 Email:
+                  <span className="text-cyan-400">
+                    {' '}
+                    nihith6989@gmail.com
+                  </span>
+                </div>
 
-                    className="
-                      h-full
+                <div>
+                  🎓 Degree:
+                  <span className="text-cyan-400">
+                    {' '}
+                    BTech-CSE
+                  </span>
+                </div>
 
-                      bg-gradient-to-r
-                      from-cyan-400
-                      to-purple-500
+                <div>
+                  📱 Phone:
+                  <span className="text-cyan-400">
+                    {' '}
+                    +91 8328566989
+                  </span>
+                </div>
 
-                      rounded-full
-                    "
-                  />
+                <div>
+                  📍 City:
+                  <span className="text-cyan-400">
+                    {' '}
+                    Vijayawada
+                  </span>
+                </div>
+
+                <div>
+                  💼 Freelance:
+                  <span className="text-cyan-400">
+                    {' '}
+                    Available
+                  </span>
                 </div>
               </div>
-            ))}
+
+              {/* SKILLS */}
+
+              <div className="space-y-6 pt-6">
+                {skills.map((skill) => (
+                  <div key={skill.name}>
+                    <div
+                      className="
+                        flex
+                        justify-between
+
+                        mb-2
+                      "
+                    >
+                      <span>
+                        {skill.name}
+                      </span>
+
+                      <span>
+                        {skill.value}%
+                      </span>
+                    </div>
+
+                    <div
+                      className="
+                        w-full
+                        h-3
+
+                        bg-white/10
+
+                        rounded-full
+
+                        overflow-hidden
+                      "
+                    >
+                      <motion.div
+                        initial={{
+                          width: 0,
+                        }}
+
+                        whileInView={{
+                          width: `${skill.value}%`,
+                        }}
+
+                        transition={{
+                          duration: 1.5,
+                        }}
+
+                        className="
+                          h-full
+
+                          rounded-full
+
+                          bg-gradient-to-r
+                          from-cyan-400
+                          to-purple-500
+                        "
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* RIGHT */}
+
+            <div className="space-y-10">
+              {/* EDUCATION */}
+
+              {[
+                {
+                  year: '2009 - 2021',
+
+                  title:
+                    '🏫 High School',
+
+                  text:
+                    'Graduated from Vijayarani English Medium High School with 10 CGPA.',
+                },
+
+                {
+                  year: '2021 - 2023',
+
+                  title:
+                    '📚 Intermediate',
+
+                  text:
+                    'Completed Intermediate at Narayana Junior College with 965/1000.',
+                },
+
+                {
+                  year:
+                    '2023 - Present',
+
+                  title:
+                    '💻 BTech in CSE',
+
+                  text:
+                    'Currently studying at KL University in 3rd Year with 8.5 CGPA.',
+                },
+              ].map((item, index) => (
+                <motion.div
+                  key={index}
+
+                  initial={{
+                    opacity: 0,
+                    x: 80,
+                  }}
+
+                  whileInView={{
+                    opacity: 1,
+                    x: 0,
+                  }}
+
+                  transition={{
+                    duration: 1,
+                    delay:
+                      index * 0.2,
+                  }}
+
+                  className="
+                    glass-morphism
+
+                    p-6
+
+                    rounded-3xl
+                  "
+                >
+                  <p
+                    className="
+                      text-cyan-400
+
+                      mb-2
+                    "
+                  >
+                    {item.year}
+                  </p>
+
+                  <h3
+                    className="
+                      text-2xl
+
+                      font-bold
+
+                      mb-3
+                    "
+                  >
+                    {item.title}
+                  </h3>
+
+                  <p className="text-gray-400">
+                    {item.text}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </motion.div>
-      </div>
-    </section>
+        </div>
+      </section>
+    </RevealSection>
   )
 }
 

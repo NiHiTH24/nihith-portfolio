@@ -1,154 +1,309 @@
-import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 
-function Navbar() {
-  const navItems = [
-    {
-      id: 'home',
-      label: '🏠 Home',
-    },
-    {
-      id: 'about',
-      label: '👨‍💻 About',
-    },
-    {
-      id: 'certificates',
-      label: '📜 Certificates',
-    },
-    {
-      id: 'portfolio',
-      label: '🚀 Portfolio',
-    },
-    {
-      id: 'contact',
-      label: '📩 Contact',
-    },
-  ]
+import {
+  motion,
+  AnimatePresence,
+} from 'framer-motion'
 
-  const [active, setActive] = useState('home')
+import {
+  FiMenu,
+  FiX,
+} from 'react-icons/fi'
+
+const navItems = [
+  {
+    id: 'home',
+    label: '🏠 Home',
+  },
+
+  {
+    id: 'about',
+    label: '👨‍💻 About',
+  },
+
+  {
+    id: 'certificates',
+    label: '📜 Certificates',
+  },
+
+  {
+    id: 'portfolio',
+    label: '🚀 Portfolio',
+  },
+
+  {
+    id: 'contact',
+    label: '📩 Contact',
+  },
+]
+
+function Navbar() {
+  const [activeSection, setActiveSection] =
+    useState('home')
+
+  const [menuOpen, setMenuOpen] =
+    useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition =
-        window.scrollY + window.innerHeight / 2
+      const sections = navItems.map(
+        (item) =>
+          document.getElementById(item.id)
+      )
 
-      navItems.forEach((item) => {
-        const section = document.getElementById(
-          item.id
-        )
-
+      sections.forEach((section) => {
         if (!section) return
 
-        const offsetTop = section.offsetTop
-        const offsetHeight = section.offsetHeight
+        const rect =
+          section.getBoundingClientRect()
 
         if (
-          scrollPosition >= offsetTop &&
-          scrollPosition < offsetTop + offsetHeight
+          rect.top <= 200 &&
+          rect.bottom >= 200
         ) {
-          setActive(item.id)
+          setActiveSection(section.id)
         }
       })
     }
 
-    handleScroll()
+    window.addEventListener(
+      'scroll',
+      handleScroll
+    )
 
-    window.addEventListener('scroll', handleScroll)
-
-    return () => {
+    return () =>
       window.removeEventListener(
         'scroll',
         handleScroll
       )
-    }
   }, [])
 
   return (
-    <motion.nav
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 1 }}
+    <>
+      {/* DESKTOP NAVBAR */}
 
-      className="
-        fixed
-        top-5
-        left-1/2
-        -translate-x-1/2
-        z-50
-      "
-    >
-      <div
+      <motion.nav
+        initial={{
+          y: -100,
+          opacity: 0,
+        }}
+
+        animate={{
+          y: 0,
+          opacity: 1,
+        }}
+
+        transition={{
+          duration: 1,
+        }}
+
         className="
+          hidden md:flex
+
+          fixed
+          top-6
+          left-1/2
+
+          -translate-x-1/2
+
+          z-50
+
           glass-morphism
 
-          flex
-          items-center
-          gap-2
+          px-8
+          py-4
 
-          px-4
-          py-3
+          rounded-full
 
-          relative
+          gap-6
         "
       >
         {navItems.map((item) => (
           <a
             key={item.id}
+
             href={`#${item.id}`}
 
             className="
               relative
 
-              px-5
+              px-4
               py-2
 
-              text-white
-
-              text-sm
               font-medium
 
-              transition
-
-              z-10
-
-              flex
-              items-center
-              gap-2
+              transition-all
+              duration-300
             "
           >
-            {active === item.id && (
+            {/* ACTIVE BUBBLE */}
+
+            {activeSection === item.id && (
               <motion.div
                 layoutId="bubble"
+
+                transition={{
+                  type: 'spring',
+                  bounce: 0.3,
+                  duration: 0.6,
+                }}
 
                 className="
                   absolute
                   inset-0
 
-                  bg-white/10
-
                   rounded-full
 
+                  bg-cyan-400/20
+
                   border
-                  border-white/10
-
-                  backdrop-blur-xl
-
-                  z-[-1]
+                  border-cyan-300/20
                 "
-
-                transition={{
-                  type: 'spring',
-                  stiffness: 300,
-                  damping: 25,
-                }}
               />
             )}
 
-            {item.label}
+            <span className="relative z-10">
+              {item.label}
+            </span>
           </a>
         ))}
+      </motion.nav>
+
+      {/* MOBILE TOPBAR */}
+
+      <div
+        className="
+          md:hidden
+
+          fixed
+          top-5
+          left-1/2
+
+          -translate-x-1/2
+
+          z-50
+
+          glass-morphism
+
+          w-[92%]
+
+          px-6
+          py-4
+
+          rounded-full
+
+          flex
+          items-center
+          justify-between
+        "
+      >
+        {/* LOGO */}
+
+        <h1
+          className="
+            text-lg
+            font-bold
+
+            bg-gradient-to-r
+            from-cyan-400
+            to-purple-500
+
+            bg-clip-text
+            text-transparent
+          "
+        >
+          NIHITH
+        </h1>
+
+        {/* MENU BUTTON */}
+
+        <button
+          onClick={() =>
+            setMenuOpen(!menuOpen)
+          }
+
+          className="
+            text-2xl
+          "
+        >
+          {menuOpen ? <FiX /> : <FiMenu />}
+        </button>
       </div>
-    </motion.nav>
+
+      {/* MOBILE MENU */}
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{
+              x: '100%',
+            }}
+
+            animate={{
+              x: 0,
+            }}
+
+            exit={{
+              x: '100%',
+            }}
+
+            transition={{
+              duration: 0.5,
+            }}
+
+            className="
+              md:hidden
+
+              fixed
+              top-0
+              right-0
+
+              w-[280px]
+              h-screen
+
+              z-40
+
+              glass-morphism
+
+              backdrop-blur-2xl
+
+              flex
+              flex-col
+
+              items-center
+              justify-center
+
+              gap-8
+            "
+          >
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+
+                href={`#${item.id}`}
+
+                onClick={() =>
+                  setMenuOpen(false)
+                }
+
+                className="
+                  text-2xl
+
+                  font-semibold
+
+                  transition-all
+                  duration-300
+
+                  hover:text-cyan-400
+                "
+              >
+                {item.label}
+              </a>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   )
 }
 

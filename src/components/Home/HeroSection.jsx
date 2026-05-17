@@ -2,6 +2,8 @@ import { motion } from 'framer-motion'
 
 import Tilt from 'react-parallax-tilt'
 
+import { TypeAnimation } from 'react-type-animation'
+
 import me from '../../assets/images/me.jpg'
 
 import BubbleButton from '../Common/BubbleButton'
@@ -12,10 +14,15 @@ function HeroSection() {
       id="home"
       className="
         min-h-screen
+
         flex
         items-center
         justify-center
-        px-10
+
+        px-6 md:px-10
+
+        pt-32 md:pt-0
+
         relative
         z-10
       "
@@ -27,7 +34,8 @@ function HeroSection() {
 
           grid
           md:grid-cols-2
-          gap-16
+
+          gap-14 md:gap-16
 
           items-center
         "
@@ -35,17 +43,37 @@ function HeroSection() {
         {/* LEFT SIDE */}
 
         <motion.div
-          initial={{ opacity: 0, x: -100 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
+          initial={{
+            opacity: 0,
+            x: -100,
+          }}
 
-          className="space-y-8"
+          animate={{
+            opacity: 1,
+            x: 0,
+          }}
+
+          transition={{
+            duration: 1,
+          }}
+
+          className="
+            space-y-8
+
+            text-center
+            md:text-left
+
+            order-2 md:order-1
+          "
         >
           <p
             className="
               text-cyan-400
-              text-xl
-              tracking-[6px]
+
+              text-sm md:text-xl
+
+              tracking-[5px]
+
               uppercase
             "
           >
@@ -54,8 +82,10 @@ function HeroSection() {
 
           <h1
             className="
-              text-7xl
+              text-5xl md:text-7xl
+
               font-bold
+
               leading-tight
 
               bg-gradient-to-r
@@ -70,45 +100,98 @@ function HeroSection() {
             Nihith Chavalam
           </h1>
 
-          <h2
+          {/* TYPING */}
+
+          <div
             className="
-              text-3xl
-              text-gray-300
+              text-xl md:text-3xl
+
               font-semibold
+
+              text-gray-300
+
+              h-[50px]
             "
           >
-            I&apos;m a Software Engineer
-          </h2>
+            <TypeAnimation
+              sequence={[
+                'Software Engineer',
+                2000,
+
+                'Flutter Developer',
+                2000,
+
+                'Frontend Developer',
+                2000,
+
+                'UI/UX Designer',
+                2000,
+              ]}
+
+              wrapper="span"
+
+              speed={40}
+
+              repeat={Infinity}
+            />
+          </div>
 
           <p
             className="
               text-gray-400
-              text-lg
+
+              text-base md:text-lg
+
               leading-relaxed
+
               max-w-2xl
+
+              mx-auto md:mx-0
             "
           >
-            I&apos;m a student whose expertise is
-            creating modern websites, UI/UX
-            experiences, graphic design, Flutter
+            I&apos;m a student whose
+            expertise is creating modern
+            websites, UI/UX experiences,
+            graphic design, Flutter
             applications, and many more.
           </p>
 
-          <BubbleButton href="#portfolio">
-            🚀 View Portfolio
-          </BubbleButton>
+          <div
+            className="
+              flex
+
+              justify-center
+              md:justify-start
+            "
+          >
+            <BubbleButton href="#portfolio">
+              🚀 View Portfolio
+            </BubbleButton>
+          </div>
         </motion.div>
 
         {/* RIGHT SIDE */}
 
         <motion.div
-          initial={{ opacity: 0, x: 100 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
+          initial={{
+            opacity: 0,
+            x: 100,
+          }}
+
+          animate={{
+            opacity: 1,
+            x: 0,
+          }}
+
+          transition={{
+            duration: 1,
+          }}
 
           className="
             flex
             justify-center
+
+            order-1 md:order-2
           "
         >
           <Tilt
@@ -127,9 +210,9 @@ function HeroSection() {
               className="
                 glass-morphism
 
-                p-4
+                p-3 md:p-4
 
-                rounded-[40px]
+                rounded-[30px] md:rounded-[40px]
               "
             >
               <img
@@ -137,12 +220,13 @@ function HeroSection() {
                 alt="Nihith"
 
                 className="
-                  w-[350px]
-                  h-[500px]
+                  w-[260px] md:w-[350px]
+
+                  h-[360px] md:h-[500px]
 
                   object-cover
 
-                  rounded-[30px]
+                  rounded-[24px] md:rounded-[30px]
                 "
               />
             </div>
